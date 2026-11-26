@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Skyline Run — a flight game</title>
+<style>
+  html, body { margin: 0; height: 100%; overflow: hidden; background: #0b1017; }
+  #game { position: fixed; inset: 0; width: 100%; height: 100%; display: block; touch-action: none; }
+  #hud { position: fixed; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+  #status { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  #title { position: fixed; left: 50%; top: 32%; transform: translate(-50%, -50%); text-align: center;
+           color: #eaf6ef; font-family: "Segoe UI", system-ui, sans-serif; pointer-events: none;
+           text-shadow: 0 2px 18px rgba(0,0,0,0.6); }
+  #title h1 { margin: 0; font-size: 54px; letter-spacing: 2px; font-weight: 800; }
+  #title p { margin: 10px 0 0; font-size: 16px; opacity: 0.9; }
+  #title .go { margin-top: 22px; font-size: 18px; color: #7fe3b0; font-weight: 700; }
+</style>
+</head>
+<body>
+<canvas id="game" aria-label="Skyline Run: a 3D flight game. Fly the aircraft through the green gates and land on the runway."></canvas>
+<canvas id="hud"></canvas>
+<div id="title">
+  <h1>SKYLINE RUN</h1>
+  <p>Fly the gates. Mind the fuel. Bring her down on the strip.</p>
+  <p class="go">Press SPACE or click to take off</p>
+</div>
+<p id="status" role="status" aria-live="polite"></p>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
